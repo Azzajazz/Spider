@@ -6,6 +6,8 @@
 #include <idt.h>
 #include <io.h>
 #include <isr.h>
+#include <kernel/alloc.h>
+#include <kernel/kernel.h>
 #include <kernel/logs.h>
 #include <msr.h>
 #include <paging.h>
@@ -76,6 +78,10 @@ void init_arch(void) {
 
 	reclaim_limine_memory();
 
+	kheap_init();
+	putsnl("[ok] Init Kernel heap successfully");
+
 	TEST_RUN(user_paging);
+	TEST_RUN(kmalloc);
 	TEST_DONE();
 }
