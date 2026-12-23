@@ -1,4 +1,5 @@
 #include "boot/limine.h"
+#include <apic.h>
 #include <arch.h>
 #include <drivers/mem/pmm.h>
 #include <gdt.h>
@@ -49,6 +50,9 @@ void init_arch(void) {
 	// initialize IDT table
 	// with default CPU interrupts
 	init_idt();
+	// TODO #4: Fall back to PIC when APIC is not available.
+	pic_init();
+	apic_init(); // @TODO: This does nothing, but is useful for debugging. Don't apic_init and pic_init; choose one of them.
 	cpu_interrupts_setup();
 
 	// init interupts for the keyboard
